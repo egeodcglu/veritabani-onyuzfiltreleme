@@ -1,14 +1,33 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ürün Filtreleme</title>
     <style>
-        * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-        body { margin: 0; padding: 24px; background: #fff; color: #111827; font-size: 14px; }
-        .kapsayici { max-width: 1100px; margin: 0 auto; }
-        h1 { margin: 0 0 16px; font-size: 20px; }
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #fff;
+            color: #111827;
+            font-size: 14px;
+        }
+
+        .kapsayici {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
 
         .filtre-cubugu {
             display: flex;
@@ -19,10 +38,25 @@
             border-radius: 4px;
             margin-bottom: 16px;
         }
-        .alan { flex: 1; }
-        .alan-dar { width: 95px; }
-        label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; }
-        input, select, button {
+
+        .alan {
+            flex: 1;
+        }
+
+        .alan-dar {
+            width: 95px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        button {
             height: 36px;
             padding: 0 10px;
             border: 1px solid #d1d5db;
@@ -31,145 +65,171 @@
             background: #fff;
             color: #111827;
         }
-        input, select { width: 100%; }
-        button { background: #2563eb; border-color: #2563eb; color: #fff; cursor: pointer; padding: 0 14px; }
 
-        table { width: 100%; border-collapse: collapse; border: 1px solid #d1d5db; }
-        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #d1d5db; }
-        th { font-weight: 600; }
-    </style>
-</head>
-<body>
-<div class="kapsayici">
-    <h1>Ürün Filtreleme</h1>
-
-    <form id="filtreForm" class="filtre-cubugu">
-        <div class="alan">
-            <label for="ara">Arama</label>
-            <input type="text" id="ara" placeholder="Ürün ara">
-        </div>
-        <div class="alan">
-            <label for="kategori">Kategori</label>
-            <select id="kategori">
-                <option value="">Tümü</option>
-                <option value="Domain">Domain</option>
-                <option value="Hosting">Hosting</option>
-                <option value="E-Posta">E-Posta</option>
-                <option value="SSL">SSL</option>
-                <option value="Marka">Marka</option>
-            </select>
-        </div>
-        <div class="alan">
-            <label for="stok">Stok Durumu</label>
-            <select id="stok">
-                <option value="">Tümü</option>
-                <option value="Stokta Var">Stokta Var</option>
-                <option value="Sınırlı Stok">Sınırlı Stok</option>
-                <option value="Tükendi">Tükendi</option>
-                <option value="Ön Sipariş">Ön Sipariş</option>
-            </select>
-        </div>
-        <div class="alan-dar">
-            <label for="min">Min Fiyat</label>
-            <input type="number" id="min" placeholder="Min">
-        </div>
-        <div class="alan-dar">
-            <label for="max">Max Fiyat</label>
-            <input type="number" id="max" placeholder="Max">
-        </div>
-        <div class="alan">
-            <label for="sira">Sıralama</label>
-            <select id="sira">
-                <option value="yeni">En Yeniler</option>
-                <option value="artan">Fiyat: Artan</option>
-                <option value="azalan">Fiyat: Azalan</option>
-                <option value="ad">İsim: A-Z</option>
-            </select>
-        </div>
-        <button type="button" id="temizleBtn">Temizle</button>
-    </form>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Ürün Adı</th>
-                <th>Kategori</th>
-                <th>Fiyat</th>
-                <th>Stok Durumu</th>
-            </tr>
-        </thead>
-        <tbody id="urunTablosu"></tbody>
-    </table>
-</div>
-
-<script>
-    const urunler = [
-        { ad: ".com Domain", kategori: "Domain", fiyat: 148.57, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-15" },
-        { ad: ".com.tr Domain", kategori: "Domain", fiyat: 76.33, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-14" },
-        { ad: ".net Domain", kategori: "Domain", fiyat: 665.48, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-10" },
-        { ad: "Web Hosting (Linux/cPanel)", kategori: "Hosting", fiyat: 40.47, donem: "ay", stok: "Stokta Var", tarih: "2026-12-13" },
-        { ad: "WordPress Hosting", kategori: "Hosting", fiyat: 45.59, donem: "ay", stok: "Sınırlı Stok", tarih: "2026-12-12" },
-        { ad: "Hazır Web Sitesi", kategori: "Hosting", fiyat: 35.35, donem: "ay", stok: "Stokta Var", tarih: "2026-12-11" },
-        { ad: ".TR Domain", kategori: "Domain", fiyat: 153.18, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-09" },
-        { ad: ".org Domain", kategori: "Domain", fiyat: 614.25, donem: "yıl", stok: "Sınırlı Stok", tarih: "2026-12-08" },
-        { ad: ".org.tr Domain", kategori: "Domain", fiyat: 148.57, donem: "yıl", stok: "Ön Sipariş", tarih: "2026-12-07" },
-        { ad: "Marka Tescil", kategori: "Marka", fiyat: 349.90, donem: "yıl", stok: "Tükendi", tarih: "2026-12-06" },
-        { ad: "Kurumsal E-Posta", kategori: "E-Posta", fiyat: 50.72, donem: "ay", stok: "Stokta Var", tarih: "2026-12-05" },
-        { ad: "SSL Sertifikası", kategori: "SSL", fiyat: 74.80, donem: "ay", stok: "Stokta Var", tarih: "2026-12-04" }
-    ];
-
-    const form = document.getElementById('filtreForm');
-    const tablo = document.getElementById('urunTablosu');
-
-    function urunleriGetir() {
-        const ara = document.getElementById('ara').value.trim().toLocaleLowerCase('tr');
-        const kategori = document.getElementById('kategori').value;
-        const stok = document.getElementById('stok').value;
-        const min = document.getElementById('min').value;
-        const max = document.getElementById('max').value;
-        const sira = document.getElementById('sira').value;
-
-        let liste = urunler.filter(u => {
-            if (ara && !u.ad.toLocaleLowerCase('tr').includes(ara)) return false;
-            if (kategori && u.kategori !== kategori) return false;
-            if (stok && u.stok !== stok) return false;
-            if (min !== '' && u.fiyat < Number(min)) return false;
-            if (max !== '' && u.fiyat > Number(max)) return false;
-            return true;
-        });
-
-        if (sira === 'artan') liste.sort((a, b) => a.fiyat - b.fiyat);
-        else if (sira === 'azalan') liste.sort((a, b) => b.fiyat - a.fiyat);
-        else if (sira === 'ad') liste.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
-        else liste.sort((a, b) => b.tarih.localeCompare(a.tarih));
-
-        tabloyuDoldur(liste);
-    }
-
-    function tabloyuDoldur(liste) {
-        if (liste.length === 0) {
-            tablo.innerHTML = '<tr><td colspan="4">Sonuç bulunamadı.</td></tr>';
-            return;
+        input,
+        select {
+            width: 100%;
         }
 
-        tablo.innerHTML = liste.map(u => {
-            const fiyat = u.fiyat.toLocaleString('tr-TR', { minimumFractionDigits: 2 });
-            return `<tr>
+        button {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+            cursor: pointer;
+            padding: 0 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #d1d5db;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        th {
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="kapsayici">
+        <h1>Ürün Filtreleme</h1>
+
+        <form id="filtreForm" class="filtre-cubugu">
+            <div class="alan">
+                <label for="ara">Arama</label>
+                <input type="text" id="ara" placeholder="Ürün ara">
+            </div>
+            <div class="alan">
+                <label for="kategori">Kategori</label>
+                <select id="kategori">
+                    <option value="">Tümü</option>
+                    <option value="Domain">Domain</option>
+                    <option value="Hosting">Hosting</option>
+                    <option value="E-Posta">E-Posta</option>
+                    <option value="SSL">SSL</option>
+                    <option value="Marka">Marka</option>
+                </select>
+            </div>
+            <div class="alan">
+                <label for="stok">Stok Durumu</label>
+                <select id="stok">
+                    <option value="">Tümü</option>
+                    <option value="Stokta Var">Stokta Var</option>
+                    <option value="Sınırlı Stok">Sınırlı Stok</option>
+                    <option value="Tükendi">Tükendi</option>
+                    <option value="Ön Sipariş">Ön Sipariş</option>
+                </select>
+            </div>
+            <div class="alan-dar">
+                <label for="min">Min Fiyat</label>
+                <input type="number" id="min" placeholder="Min">
+            </div>
+            <div class="alan-dar">
+                <label for="max">Max Fiyat</label>
+                <input type="number" id="max" placeholder="Max">
+            </div>
+            <div class="alan">
+                <label for="sira">Sıralama</label>
+                <select id="sira">
+                    <option value="yeni">En Yeniler</option>
+                    <option value="artan">Fiyat: Artan</option>
+                    <option value="azalan">Fiyat: Azalan</option>
+                    <option value="ad">İsim: A-Z</option>
+                </select>
+            </div>
+            <button type="button" id="temizleBtn">Temizle</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ürün Adı</th>
+                    <th>Kategori</th>
+                    <th>Fiyat</th>
+                    <th>Stok Durumu</th>
+                </tr>
+            </thead>
+            <tbody id="urunTablosu"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const urunler = [
+            { ad: ".com Domain", kategori: "Domain", fiyat: 148.57, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-15" },
+            { ad: ".com.tr Domain", kategori: "Domain", fiyat: 76.33, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-14" },
+            { ad: ".net Domain", kategori: "Domain", fiyat: 665.48, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-10" },
+            { ad: "Web Hosting (Linux/cPanel)", kategori: "Hosting", fiyat: 40.47, donem: "ay", stok: "Stokta Var", tarih: "2026-12-13" },
+            { ad: "WordPress Hosting", kategori: "Hosting", fiyat: 45.59, donem: "ay", stok: "Sınırlı Stok", tarih: "2026-12-12" },
+            { ad: "Hazır Web Sitesi", kategori: "Hosting", fiyat: 35.35, donem: "ay", stok: "Stokta Var", tarih: "2026-12-11" },
+            { ad: ".TR Domain", kategori: "Domain", fiyat: 153.18, donem: "yıl", stok: "Stokta Var", tarih: "2026-12-09" },
+            { ad: ".org Domain", kategori: "Domain", fiyat: 614.25, donem: "yıl", stok: "Sınırlı Stok", tarih: "2026-12-08" },
+            { ad: ".org.tr Domain", kategori: "Domain", fiyat: 148.57, donem: "yıl", stok: "Ön Sipariş", tarih: "2026-12-07" },
+            { ad: "Marka Tescil", kategori: "Marka", fiyat: 349.90, donem: "yıl", stok: "Tükendi", tarih: "2026-12-06" },
+            { ad: "Kurumsal E-Posta", kategori: "E-Posta", fiyat: 50.72, donem: "ay", stok: "Stokta Var", tarih: "2026-12-05" },
+            { ad: "SSL Sertifikası", kategori: "SSL", fiyat: 74.80, donem: "ay", stok: "Stokta Var", tarih: "2026-12-04" }
+        ];
+
+        const form = document.getElementById('filtreForm');
+        const tablo = document.getElementById('urunTablosu');
+
+        function urunleriGetir() {
+            const ara = document.getElementById('ara').value.trim().toLocaleLowerCase('tr');
+            const kategori = document.getElementById('kategori').value;
+            const stok = document.getElementById('stok').value;
+            const min = document.getElementById('min').value;
+            const max = document.getElementById('max').value;
+            const sira = document.getElementById('sira').value;
+
+            let liste = urunler.filter(u => {
+                if (ara && !u.ad.toLocaleLowerCase('tr').includes(ara)) return false;
+                if (kategori && u.kategori !== kategori) return false;
+                if (stok && u.stok !== stok) return false;
+                if (min !== '' && u.fiyat < Number(min)) return false;
+                if (max !== '' && u.fiyat > Number(max)) return false;
+                return true;
+            });
+
+            if (sira === 'artan') liste.sort((a, b) => a.fiyat - b.fiyat);
+            else if (sira === 'azalan') liste.sort((a, b) => b.fiyat - a.fiyat);
+            else if (sira === 'ad') liste.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+            else liste.sort((a, b) => b.tarih.localeCompare(a.tarih));
+
+            tabloyuDoldur(liste);
+        }
+
+        function tabloyuDoldur(liste) {
+            if (liste.length === 0) {
+                tablo.innerHTML = '<tr><td colspan="4">Sonuç bulunamadı.</td></tr>';
+                return;
+            }
+
+            tablo.innerHTML = liste.map(u => {
+                const fiyat = u.fiyat.toLocaleString('tr-TR', { minimumFractionDigits: 2 });
+                return `<tr>
                 <td>${u.ad}</td>
                 <td>${u.kategori}</td>
                 <td>${fiyat} TL / ${u.donem}</td>
                 <td>${u.stok}</td>
             </tr>`;
-        }).join('');
-    }
+            }).join('');
+        }
 
-    form.addEventListener('input', urunleriGetir);
-    document.getElementById('temizleBtn').addEventListener('click', () => {
-        form.reset();
+        form.addEventListener('input', urunleriGetir);
+        document.getElementById('temizleBtn').addEventListener('click', () => {
+            form.reset();
+            urunleriGetir();
+        });
+
         urunleriGetir();
-    });
-
-    urunleriGetir();
-</script>
+    </script>
 </body>
+
 </html>
