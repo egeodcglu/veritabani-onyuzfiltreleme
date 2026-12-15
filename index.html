@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Filtreleme</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+        .kapsayici {
+            max-width: 1120px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        }
+        h1 {
+            margin: 0 0 20px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .filtre-cubugu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+        .alan {
+            flex: 1 1 160px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .alan-dar {
+            flex: 0 1 115px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        input, select {
+            height: 38px;
+            padding: 0 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #111827;
+        }
+        input:focus, select:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 1px;
+            border-color: #2563eb;
+        }
+        .btn-temizle {
+            height: 38px;
+            padding: 0 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-temizle:hover {
+            background: #f3f4f6;
+        }
+        .sonuc-bilgi {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        .tablo-sarici {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+        .urun-ozet {
+            display: block;
+            margin-top: 2px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .durum {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .durum-in_stock {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .durum-limited {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .durum-out_of_stock {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .durum-pre_order {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .bos-durum {
+            text-align: center;
+            padding: 28px 16px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+<div class="kapsayici">
+    <h1>Ürün Filtreleme</h1>
+
+    <form id="filtreForm" class="filtre-cubugu">
+        <div class="alan">
+            <label for="ara">Arama</label>
+            <input type="text" id="ara" name="ara" placeholder="Ürün ara">
+        </div>
+        <div class="alan">
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori">
+                <option value="">Tümü</option>
+            </select>
+        </div>
+        <div class="alan">
+            <label for="stok">Stok Durumu</label>
+            <select id="stok" name="stok">
+                <option value="">Tümü</option>
+                <option value="in_stock">Stokta Var</option>
+                <option value="limited">Sınırlı Stok</option>
+                <option value="out_of_stock">Tükendi</option>
+                <option value="pre_order">Ön Sipariş</option>
+            </select>
+        </div>
+        <div class="alan-dar">
+            <label for="min_fiyat">Min Fiyat</label>
+            <input type="number" id="min_fiyat" name="min_fiyat" placeholder="Min" min="0" step="0.01">
+        </div>
+        <div class="alan-dar">
+            <label for="max_fiyat">Max Fiyat</label>
+            <input type="number" id="max_fiyat" name="max_fiyat" placeholder="Max" min="0" step="0.01">
+        </div>
+        <div class="alan">
+            <label for="sira">Sıralama</label>
+            <select id="sira" name="sira">
+                <option value="yeni">En Yeniler</option>
+                <option value="fiyat_artan">Fiyat: Artan</option>
+                <option value="fiyat_azalan">Fiyat: Azalan</option>
+                <option value="ad_az">İsim: A-Z</option>
+            </select>
+        </div>
+        <button type="button" id="temizleBtn" class="btn-temizle">Temizle</button>
+    </form>
+
+    <p id="sonucBilgi" class="sonuc-bilgi"></p>
+
+    <div class="tablo-sarici">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ürün Adı</th>
+                    <th>Kategori</th>
+                    <th>Fiyat</th>
+                    <th>Stok Durumu</th>
+                </tr>
+            </thead>
+            <tbody id="urunTablosu"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+(function () {
+    const kategoriler = [
+        { id: 1, name: "Elektronik" },
+        { id: 2, name: "Ev & Yaşam" },
+        { id: 3, name: "Giyim" },
+        { id: 4, name: "Kitap" },
+        { id: 5, name: "Spor" }
+    ];
+
+    const urunler = [
+        { name: "Kablosuz Kulaklık Pro", summary: "Aktif gürültü engelleme ve 30 saat pil ömrü", category_id: 1, price: 2499.90, stock_status: "in_stock", created_at: "2026-12-10" },
+        { name: "Mekanik Klavye RGB", summary: "Türkçe Q dizilim, sessiz red switch", category_id: 1, price: 1850.00, stock_status: "limited", created_at: "2026-12-12" },
+        { name: "27 inç IPS Monitör", summary: "QHD çözünürlük, 144Hz yenileme hızı", category_id: 1, price: 8990.00, stock_status: "pre_order", created_at: "2026-12-14" },
+        { name: "USB-C Çoklayıcı Hub", summary: "HDMI, Ethernet ve 3x USB 3.0 desteği", category_id: 1, price: 649.50, stock_status: "out_of_stock", created_at: "2026-11-28" },
+        { name: "Seramik Kahve Demleme Seti", summary: "El yapımı V60 dripper ve sürahi", category_id: 2, price: 780.00, stock_status: "in_stock", created_at: "2026-12-08" },
+        { name: "Akıllı Masa Lambası", summary: "Dokunmatik parlaklık ve renk sıcaklığı ayarı", category_id: 2, price: 1120.00, stock_status: "limited", created_at: "2026-12-11" },
+        { name: "Pamuklu Kapüşonlu Sweatshirt", summary: "3 iplik şardonlu rahat kalıp", category_id: 3, price: 890.00, stock_status: "in_stock", created_at: "2026-12-05" },
+        { name: "Su Geçirmez Outdoor Mont", summary: "Rüzgar kesici nefes alan kumaş", category_id: 3, price: 3250.00, stock_status: "out_of_stock", created_at: "2026-12-01" },
+        { name: "Veritabanı Sistemleri Rehberi", summary: "SQL, indeksleme ve sorgu optimizasyonu", category_id: 4, price: 340.00, stock_status: "in_stock", created_at: "2026-12-13" },
+        { name: "Modern Web Mimarisi", summary: "Ön yüz ve arka uç tasarım prensipleri", category_id: 4, price: 295.00, stock_status: "pre_order", created_at: "2026-12-15" },
+        { name: "Kaymaz Yoga Matı 6mm", summary: "Taşıma askılı yüksek yoğunluklu mat", category_id: 5, price: 540.00, stock_status: "in_stock", created_at: "2026-12-04" },
+        { name: "Ayarlanabilir Dambıl Seti", summary: "20 kg döküm ağırlık plakaları", category_id: 5, price: 2150.00, stock_status: "limited", created_at: "2026-12-09" }
+    ];
+
+    const stokEtiketleri = {
+        in_stock: "Stokta Var",
+        limited: "Sınırlı Stok",
+        out_of_stock: "Tükendi",
+        pre_order: "Ön Sipariş"
+    };
+
+    const kategoriMap = Object.fromEntries(kategoriler.map(k => [k.id, k.name]));
+
+    const form = document.getElementById("filtreForm");
+    const araEl = document.getElementById("ara");
+    const kategoriEl = document.getElementById("kategori");
+    const stokEl = document.getElementById("stok");
+    const minEl = document.getElementById("min_fiyat");
+    const maxEl = document.getElementById("max_fiyat");
+    const siraEl = document.getElementById("sira");
+    const temizleBtn = document.getElementById("temizleBtn");
+    const tabloEl = document.getElementById("urunTablosu");
+    const sonucBilgiEl = document.getElementById("sonucBilgi");
+
+    kategoriler.slice().sort((a, b) => a.name.localeCompare(b.name, "tr")).forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = String(k.id);
+        opt.textContent = k.name;
+        kategoriEl.appendChild(opt);
+    });
+
+    const fiyatBicimle = new Intl.NumberFormat("tr-TR", {
+        style: "currency",
+        currency: "TRY"
+    });
+
+    function filtreleVeListele() {
+        const ara = araEl.value.trim().toLocaleLowerCase("tr");
+        const kategori = Number(kategoriEl.value || 0);
+        const stok = stokEl.value;
+        const min = minEl.value.trim() === "" ? null : Number(minEl.value);
+        const max = maxEl.value.trim() === "" ? null : Number(maxEl.value);
+        const sira = siraEl.value;
+
+        let sonuc = urunler.filter(u => {
+            if (ara !== "") {
+                const eslesme = u.name.toLocaleLowerCase("tr").includes(ara) ||
+                                u.summary.toLocaleLowerCase("tr").includes(ara);
+                if (!eslesme) return false;
+            }
+            if (kategori > 0 && u.category_id !== kategori) return false;
+            if (stok !== "" && u.stock_status !== stok) return false;
+            if (min !== null && !Number.isNaN(min) && u.price < min) return false;
+            if (max !== null && !Number.isNaN(max) && u.price > max) return false;
+            return true;
+        });
+
+        sonuc.sort((a, b) => {
+            if (sira === "fiyat_artan") return a.price - b.price;
+            if (sira === "fiyat_azalan") return b.price - a.price;
+            if (sira === "ad_az") return a.name.localeCompare(b.name, "tr");
+            return b.created_at.localeCompare(a.created_at);
+        });
+
+        sonucBilgiEl.textContent = sonuc.length + " ürün listeleniyor";
+        tabloEl.innerHTML = "";
+
+        if (sonuc.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 4;
+            td.className = "bos-durum";
+            td.textContent = "Filtrelere uygun ürün bulunamadı.";
+            tr.appendChild(td);
+            tabloEl.appendChild(tr);
+            return;
+        }
+
+        sonuc.forEach(u => {
+            const tr = document.createElement("tr");
+
+            const tdAd = document.createElement("td");
+            const strong = document.createElement("strong");
+            strong.textContent = u.name;
+            const ozet = document.createElement("span");
+            ozet.className = "urun-ozet";
+            ozet.textContent = u.summary;
+            tdAd.appendChild(strong);
+            tdAd.appendChild(ozet);
+
+            const tdKat = document.createElement("td");
+            tdKat.textContent = kategoriMap[u.category_id] || "-";
+
+            const tdFiyat = document.createElement("td");
+            tdFiyat.textContent = fiyatBicimle.format(u.price);
+
+            const tdStok = document.createElement("td");
+            const badge = document.createElement("span");
+            badge.className = "durum durum-" + u.stock_status;
+            badge.textContent = stokEtiketleri[u.stock_status] || u.stock_status;
+            tdStok.appendChild(badge);
+
+            tr.append(tdAd, tdKat, tdFiyat, tdStok);
+            tabloEl.appendChild(tr);
+        });
+    }
+
+    form.addEventListener("input", filtreleVeListele);
+    form.addEventListener("change", filtreleVeListele);
+    form.addEventListener("submit", e => e.preventDefault());
+    temizleBtn.addEventListener("click", () => {
+        form.reset();
+        filtreleVeListele();
+    });
+
+    filtreleVeListele();
+})();
+</script>
+</body>
+</html>
